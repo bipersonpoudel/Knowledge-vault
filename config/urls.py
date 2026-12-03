@@ -15,8 +15,8 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
-from notes.views import home,add_note,note_detail,edit_note
+from django.urls import path,include
+from notes.views import home,add_note,note_detail,edit_note,register
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -24,5 +24,7 @@ urlpatterns = [
     path('add-note/',add_note,name="add_note"),
     path('notes/<int:pk>/',note_detail,name="note_detail"),
     path('notes/<int:pk>/edit-note/',edit_note,name="edit-note"),
+    path('accounts/',include('django.contrib.auth.urls')),
+    path('register/',register,name="register")
     
 ]

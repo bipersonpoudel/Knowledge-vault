@@ -1,0 +1,36 @@
+
+{% extends 'notes/base.html' %}
+
+{% block content %}
+
+<div class="max-w-md mx-auto mt-12 p-8 bg-white rounded-xl shadow">
+
+    <h1 class="text-2xl font-bold mb-6 text-center">
+        Create Your Account
+    </h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="space-y-4">
+            {{ form.as_p }}
+        </div>
+
+        <button
+            type="submit"
+            class="w-full mt-6 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700"
+        >
+            Register
+        </button>
+    </form>
+
+    <p class="mt-4 text-center text-sm">
+        Already have an account?
+        <a href="{% url 'login' %}" class="text-blue-600">
+            Login
+        </a>
+    </p>
+
+</div>
+
+{% endblock %}
